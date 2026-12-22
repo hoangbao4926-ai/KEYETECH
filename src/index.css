@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth fade-in settle for view transitions */
+@keyframes kt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kt-enter {
+  animation: kt-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-enter {
+    animation: none;
+  }
+}
+
+/* Print layout strictly for QR repair slip */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .kt-print-slip,
+  .kt-print-slip * {
+    visibility: visible;
+  }
+  .kt-print-slip {
+    position: fixed;
+    left: 24px;
+    top: 24px;
+    width: 340px;
+    border: 1px solid #0f172a;
+    padding: 20px;
+    background: #ffffff;
+  }
+}

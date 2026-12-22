@@ -1,0 +1,6 @@
+{
+  "name": "KEYETECH – Quản lý sửa chữa thiết bị công nghệ",
+  "description": "Hệ thống quản lý, giám sát và theo dõi sửa chữa thiết bị công nghệ ứng dụng mã QR bảo mật, phân quyền đa vai trò, quy trình State Machine 9 trạng thái và quản lý báo giá minh bạch.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
